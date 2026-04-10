@@ -7,48 +7,21 @@ package util;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.SQLException;
 
-/**
- *
- * @author dougl
- */
 public class Conexion {
-    
-    // 1. Declarar variables y objetos
-    private String driver, user, password, dataBase,urlBd,port;
-    private Connection conexion; 
-    
-    // 2. Asignar Valor
-    public Conexion() {
-        driver = "com.mysql.jdbc.Driver";
-        user="root";
-        password="";
-        dataBase ="almagest";
-        port ="3306";
-        urlBd="jdbc:mysql://localhost:"+port+"/"+dataBase;
-        
-        // 3. Conecto
+
+    private static final String URL =
+        "jdbc:mysql://localhost:3306/almagest?useSSL=false";
+    private static final String USER = "root";
+    private static final String PASS = "";
+
+    public static Connection getConexion() {
         try {
-            Class.forName(driver).newInstance();
-            conexion = DriverManager.getConnection(urlBd, user,password);
-            System.out.println("Conexion ok!");
+            Class.forName("com.mysql.jdbc.Driver");
+            return DriverManager.getConnection(URL, USER, PASS);
         } catch (Exception e) {
-            System.out.println("Error al conectarse!" +e.toString());
+            System.out.println(" Error conexión: " + e.getMessage());
+            return null;
         }
     }
-    public Connection obtenerconexion() { 
-        return conexion;
-    }
-    public Connection cerrarconexion () throws SQLException {
-        conexion.close () ;
-        conexion = null;
-        return conexion;
-        
-        
-    }
-    public static void main(String[] args) {
-      new Conexion();
-    }
-        
-    }
+}

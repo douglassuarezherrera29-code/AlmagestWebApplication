@@ -1,57 +1,42 @@
 <%-- 
     Document   : clientes
-    Created on : 2/12/2025, 10:12:08 PM
+    Created on : 7/04/2026, 10:34:30 PM
     Author     : dougl
 --%>
 
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Clientes - CRUD</title>
-</head>
-<body>
+<%@ page contentType="text/html; charset=UTF-8" %>
+<%@ page import="java.util.List" %>
+<%@ page import="modelo.Cliente" %>
 
-<h2>Registrar Cliente</h2>
+<h2>Gestión de Clientes</h2>
 
-<form action="ClientesServlet" method="POST">
-    <input type="hidden" name="accion" value="insertar">
-
-    Nombre: <input type="text" name="nombre" required><br><br>
-    Correo: <input type="email" name="correo"><br><br>
-    Teléfono: <input type="text" name="telefono"><br><br>
-
+<form action="ClienteServlet" method="post">
+    Nombre: <input type="text" name="nombre" required>
+    Correo: <input type="email" name="correo">
+    Teléfono: <input type="text" name="telefono">
     <button type="submit">Guardar</button>
 </form>
 
 <hr>
 
-<h2>Listado de Clientes</h2>
-
-<table border="1" cellpadding="8">
+<table border="1">
     <tr>
         <th>ID</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Acciones</th>
     </tr>
-
 <%
-    java.util.List lista = (java.util.List) request.getAttribute("clientes");
+    List<Cliente> lista = (List<Cliente>) request.getAttribute("lista");
     if (lista != null) {
-        for (Object o : lista) {
-            java.util.Map c = (java.util.Map) o;
+        for (Cliente c : lista) {
 %>
-
-<tr>
-    <td><%= c.get("id") %></td>
-    <td><%= c.get("nombre") %></td>
-    <td><%= c.get("correo") %></td>
-    <td><%= c.get("telefono") %></td>
-    <td>
-        <a href="ClientesServlet?accion=editar&id=<%= c.get("id") %>">Editar</a> |
-        <a href="ClientesServlet?accion=eliminar&id=<%= c.get("id") %>"
-           onclick="return confirm('¿Eliminar cliente?');">Eliminar</a>
-    </td>
-</tr>
-
+    <tr>
+        <td><%= c.getId() %></td>
+        <td><%= c.getNombre() %></td>
+        <td><%= c.getCorreo() %></td>
+        <td><%= c.getTelefono() %></td>
+        <td>
+            <a href="ClienteServlet?accion=eliminar&id=<%= c.getId() %>">Eliminar</a>
+        </td>
+    </tr>
 <%
         }
     }
@@ -59,7 +44,4 @@
 </table>
 
 <br>
-<a href="inicio.jsp">Volver</a>
-
-</body>
-</html>
+<a href="menu.jsp">Volver al menú</a>
